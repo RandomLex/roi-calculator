@@ -1,17 +1,21 @@
-function InputForm({ values, onChange }) {
+function InputForm({ values, onChange, label, color, idPrefix = 's1' }) {
   function handle(e) {
     const { name, value } = e.target;
-    onChange({ ...values, [name]: name === 'period' ? Number(value) : Number(value) });
+    onChange({ ...values, [name]: Number(value) });
   }
+
+  const id = (name) => `${idPrefix}-${name}`;
 
   return (
     <div className="card">
-      <h2 className="card-title">Investment Details</h2>
+      <h2 className="card-title" style={color ? { borderBottomColor: color } : {}}>
+        {label || 'Investment Details'}
+      </h2>
 
       <div className="field">
-        <label htmlFor="initialInvestment">Initial Investment ($)</label>
+        <label htmlFor={id('initialInvestment')}>Initial Investment ($)</label>
         <input
-          id="initialInvestment"
+          id={id('initialInvestment')}
           name="initialInvestment"
           type="number"
           min="0"
@@ -21,9 +25,9 @@ function InputForm({ values, onChange }) {
       </div>
 
       <div className="field">
-        <label htmlFor="monthlyRevenue">Expected Monthly Revenue ($)</label>
+        <label htmlFor={id('monthlyRevenue')}>Expected Monthly Revenue ($)</label>
         <input
-          id="monthlyRevenue"
+          id={id('monthlyRevenue')}
           name="monthlyRevenue"
           type="number"
           min="0"
@@ -33,9 +37,9 @@ function InputForm({ values, onChange }) {
       </div>
 
       <div className="field">
-        <label htmlFor="monthlyCosts">Monthly Operating Costs ($)</label>
+        <label htmlFor={id('monthlyCosts')}>Monthly Operating Costs ($)</label>
         <input
-          id="monthlyCosts"
+          id={id('monthlyCosts')}
           name="monthlyCosts"
           type="number"
           min="0"
@@ -45,9 +49,9 @@ function InputForm({ values, onChange }) {
       </div>
 
       <div className="field">
-        <label htmlFor="period">Calculation Period (months)</label>
+        <label htmlFor={id('period')}>Calculation Period (months)</label>
         <select
-          id="period"
+          id={id('period')}
           name="period"
           value={values.period}
           onChange={handle}

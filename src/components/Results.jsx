@@ -2,12 +2,14 @@ function fmt(n) {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
-function Results({ roi, paybackPeriod, totalNetProfit }) {
+function Results({ roi, paybackPeriod, totalNetProfit, label, color }) {
   const profitable = totalNetProfit >= 0;
 
   return (
     <div className="card">
-      <h2 className="card-title">Results</h2>
+      <h2 className="card-title" style={color ? { borderBottomColor: color } : {}}>
+        {label || 'Results'}
+      </h2>
 
       <div className="metrics">
         <div className="metric">
