@@ -19,17 +19,24 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <h1>ROI Calculator</h1>
-        <p>Enter your investment details to see projected returns</p>
+        <div className="header-brand">EPAM <span>ROI</span> Calculator</div>
+        <div className="header-label">Business Investment Tool</div>
       </header>
 
-      <main className="layout">
-        <div className="col-left">
-          <InputForm values={values} onChange={setValues} />
+      <main className="main">
+        <div className="hero">
+          <h1 className="hero-title">Return on<br />Investment</h1>
+          <p className="hero-subtitle">Enter your investment parameters to see projected returns and payback timeline.</p>
         </div>
-        <div className="col-right">
-          <Results roi={roi} paybackPeriod={paybackPeriod} totalNetProfit={totalNetProfit} />
-          <CashFlowChart data={cashFlowData} />
+
+        <div className="layout">
+          <div className="col-left">
+            <InputForm values={values} onChange={setValues} />
+          </div>
+          <div className="col-right">
+            <Results roi={roi} paybackPeriod={paybackPeriod} totalNetProfit={totalNetProfit} />
+            <CashFlowChart data={cashFlowData} />
+          </div>
         </div>
       </main>
     </div>
